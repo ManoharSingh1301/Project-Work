@@ -20,8 +20,7 @@ public class AssetServiceImpl implements AssetService {
     public AssetServiceImpl(AssetRepository repo) {
         this.repo = repo;
     }
-
-    /* ================= CREATE ASSET ================= */
+        //create asset
     @Override
     public AssetResponseDTO createAsset(AssetRequestDTO dto) {
         Asset asset = new Asset();
@@ -29,13 +28,12 @@ public class AssetServiceImpl implements AssetService {
         asset.setType(dto.getType());
         asset.setLocation(dto.getLocation());
 
-        // 🔥 DEFAULT LIFECYCLE STATUS
+        //default lifecycle status when creating asset
         asset.setStatus(AssetStatus.REGISTERED);
 
         return map(repo.save(asset));
     }
-
-    /* ================= GET ALL ================= */
+    //get all assets
     @Override
     public List<AssetResponseDTO> getAllAssets() {
         return repo.findAll()
